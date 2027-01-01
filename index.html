@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Planner</title>
+<style>
+:root{--desk:#2f6f73;--win:#c9c5bb;--paper:#fffdf2;--ink:#151515;--bar:#1c2a6b;--ok:#2c7a37}
+[data-t=green]{--desk:#020802;--win:#0b190b;--paper:#041004;--ink:#6dff7d;--bar:#145c20;--ok:#3ddc55}
+[data-t=amber]{--desk:#0d0700;--win:#221400;--paper:#150c00;--ink:#ffbd45;--bar:#7a4a00;--ok:#e59a12}
+[data-t=dos]{--desk:#000044;--win:#0000a8;--paper:#000080;--ink:#ffff8a;--bar:#006868;--ok:#00a8a8}
+[data-t=gameboy]{--desk:#55624a;--win:#c4cfa1;--paper:#dbe5b8;--ink:#0f380f;--bar:#306230;--ok:#4f8a30}
+[data-t=type]{--desk:#6b5138;--win:#d8c7a0;--paper:#f4e8c8;--ink:#2b1d10;--bar:#5a3418;--ok:#8a6a2a}
+[data-t=synth]{--desk:#1a0533;--win:#2d0f52;--paper:#190730;--ink:#7df9ff;--bar:#99127a;--ok:#d6249f}
+[data-t=c64]{--desk:#7c70da;--win:#40318d;--paper:#352879;--ink:#d6d0ff;--bar:#5a4bb0;--ok:#4f9a45}
+[data-t=frost]{--desk:#24445c;--win:#cfe3ee;--paper:#f5fbff;--ink:#102a3d;--bar:#1d5f85;--ok:#2b87a8}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--desk);color:var(--ink);font:16px "Courier Prime","Courier New",monospace}
+main{max-width:760px;margin:auto}
+section{background:var(--win);border:3px solid;border-color:#fff8 #0009 #0009 #fff8;margin-bottom:14px;padding:3px}
+h1,h2{margin:0;background:var(--bar);color:#fff;font-size:1rem;padding:5px 8px}
+.in{padding:10px}
+button,select,input{font:inherit;color:var(--ink);background:var(--win);border:2px solid;border-color:#fff9 #0009 #0009 #fff9;padding:4px 8px}
+input{background:var(--paper);min-width:0}
+button{cursor:pointer}button:active,button.on{border-color:#0009 #fff9 #fff9 #0009}
+:focus-visible{outline:2px dashed var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar{height:20px;background:var(--paper);border:2px inset #999;margin:3px 0 9px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ok) 0 10px,transparent 10px 13px)}
+.task{display:flex;gap:10px;align-items:flex-start;background:var(--paper);padding:8px;border-bottom:1px dashed}
+.task input{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.task label{flex:1;cursor:pointer}.task small{display:block}
+.done b{text-decoration:line-through}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal button{padding:6px 0;background:var(--paper);font-size:.85rem}
+.cal .sel{outline:3px solid var(--bar)}
+fieldset{border:1px dashed;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+fieldset label{font-size:.85rem}
+[data-t=modern]{--desk:#f3f5f9;--win:#fff;--paper:#fff;--ink:#17202e;--bar:#fff;--ok:#2563eb;--line:#dde2ea}
+[data-t=moderndark]{--desk:#10141c;--win:#1a202b;--paper:#1a202b;--ink:#e8ecf3;--bar:#1a202b;--ok:#4f8cff;--line:#303949}
+:is([data-t=modern],[data-t=moderndark]) body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+:is([data-t=modern],[data-t=moderndark]) section{border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
+:is([data-t=modern],[data-t=moderndark]) :is(h1,h2){color:var(--ink);padding:14px 14px 4px}
+:is([data-t=modern],[data-t=moderndark]) :is(button,select,input){border:1px solid var(--line);border-radius:8px}
+:is([data-t=modern],[data-t=moderndark]) button.on{border-color:var(--ok)}
+:is([data-t=modern],[data-t=moderndark]) .bar{height:8px;border:0;border-radius:8px;background:var(--line);overflow:hidden}
+:is([data-t=modern],[data-t=moderndark]) .bar i{background:var(--ok)}
+:is([data-t=modern],[data-t=moderndark]) .task{border-bottom:1px solid var(--line);padding:12px 14px}
+:is([data-t=modern],[data-t=moderndark]) .cal .sel{outline:2px solid var(--ink)}
+.skip label{opacity:.55}.task>button{font-size:.8rem;flex:none}
+</style></head><body><main>
+<section><h1>❄ Daily Planner</h1><div class="in row">
+<button id="prev" aria-label="Previous day">◀</button><input type="date" id="date"><button id="next" aria-label="Next day">▶</button><button id="today">Today</button>
+<select id="theme" aria-label="Theme"><option value="paper">Win95</option><option value="green">Green CRT</option><option value="amber">Amber CRT</option><option value="dos">DOS Blue</option><option value="gameboy">Game Boy</option><option value="type">Typewriter</option><option value="synth">80s Synthwave</option><option value="c64">Commodore 64</option><option value="frost">Winter Frost</option><option value="modern">Modern Light</option><option value="moderndark">Modern Dark</option></select>
+</div></section>
+<section><h2>Progress</h2><div class="in" id="prog"></div></section>
+<section><h2 id="dayT"></h2><div id="list"></div></section>
+<section><h2>Week</h2><div class="in" id="week"></div></section>
+<section><h2 id="monT"></h2><div class="in"><div class="cal" id="month"></div></div></section>
+<section><h2>Customize</h2><div class="in">
+<div class="row"><button id="remind"></button><button id="edit">Edit routine</button><button id="exp">Export backup</button><button id="imp">Import backup</button><button id="reset">Reset routine</button><input type="file" id="file" hidden></div>
+<p id="msg" role="status"></p><div id="editor" hidden></div></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY='winterPlanner2027',D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const T=(id,time,name,note,days)=>({id,time,name,note,days});
+const defaults=()=>[
+T('a','07:00','🏃 Morning exercise','Walk, run or stretch for 30 minutes.',[0,2,4]),
+T('b','09:00','📚 Study or work block','Your most important task first.',[0,1,2,3,4]),
+T('c','17:00','💡 Learn a skill','30–60 minutes of practice.',[1,3,5]),
+T('d','21:00','📖 Read','A few pages of any book.',[0,1,2,3,4,5,6]),
+T('e','22:00','🌙 Wind down','Tap Edit routine to make this plan your own.',[0,1,2,3,4,5,6])];
+let S={tasks:defaults(),done:{},theme:'paper'},saving=true;
+const valid=o=>o&&Array.isArray(o.tasks)&&o.tasks.every(t=>t&&Array.isArray(t.days))&&o.done&&typeof o.done=='object';
+try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=o}catch(e){saving=false}
+function save(){if(window.Android)Android.sync(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){saving=false}if(!saving)$('msg').textContent='This browser is not saving. Export a backup before closing.'}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const wd=d=>(d.getDay()+6)%7;
+let cur=add(new Date(),0);
+const skipped=(k,id)=>!!S.skip?.[k]?.[id];
+function streak(t){const first=Object.keys(S.done).sort()[0];if(!first)return 0;const now=iso(new Date());let n=0;
+for(let d=add(new Date(),0);iso(d)>=first;d=add(d,-1)){const k=iso(d);if(!t.days.includes(wd(d))||skipped(k,t.id))continue;if(S.done[k]?.[t.id])n++;else if(k!=now)break}return n}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const tasksOn=d=>S.tasks.filter(t=>t.days.includes(wd(d))).sort((a,b)=>a.time.localeCompare(b.time));
+function count(days){let a=0,b=0;for(const d of days)for(const t of tasksOn(d)){if(skipped(iso(d),t.id))continue;b++;if(S.done[iso(d)]?.[t.id])a++}return[a,b]}
+const pct=([a,b])=>b?Math.round(a/b*100):0;
+const bar=(n,c)=>`<div>${n}: ${pct(c)}% (${c[0]} of ${c[1]})</div><div class="bar"><i style="width:${pct(c)}%"></i></div>`;
+function render(){
+document.documentElement.dataset.t=S.theme;$('theme').value=S.theme;$('date').value=iso(cur);
+const week=D.map((_,i)=>add(cur,i-wd(cur)));
+const y=cur.getFullYear(),m=cur.getMonth();
+const month=Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>new Date(y,m,i+1));
+$('prog').innerHTML=bar('Day',count([cur]))+bar('Week',count(week))+bar('Month',count(month));
+$('dayT').textContent=cur.toDateString();
+$('list').innerHTML=tasksOn(cur).map(t=>{const x=skipped(iso(cur),t.id),c=!x&&S.done[iso(cur)]?.[t.id];return`<div class="task ${c?'done':x?'skip':''}"><input type="checkbox" id="c_${esc(t.id)}" data-id="${esc(t.id)}" ${c?'checked':''} ${x?'disabled':''}><label for="c_${esc(t.id)}"><b>${esc(t.time)} ${esc(t.name)}</b><small>${esc(t.note)}</small><small>🔥 Streak: ${streak(t)}${x?' · Skipped':''}</small></label><button data-skip="${esc(t.id)}">${x?'Undo skip':'Skip'}</button></div>`}).join('')||'<div class="task">No tasks today. Use Edit routine to add one.</div>';
+$('week').innerHTML=S.tasks.map(t=>{const ds=week.filter(d=>t.days.includes(wd(d))&&!skipped(iso(d),t.id));return bar(esc(t.name),[ds.filter(d=>S.done[iso(d)]?.[t.id]).length,ds.length])}).join('');
+$('monT').textContent=cur.toLocaleString('en',{month:'long',year:'numeric'});
+$('month').innerHTML=D.map(d=>`<b>${d}</b>`).join('')+'<span></span>'.repeat(wd(month[0]))+month.map(d=>{const p=pct(count([d]));return`<button data-d="${iso(d)}" class="${iso(d)==iso(cur)?'sel':''}" style="background:linear-gradient(to top,var(--ok) ${p}%,var(--paper) ${p}%)" aria-label="${d.toDateString()}, ${p}% done">${d.getDate()}</button>`}).join('');
+}
+function editor(){
+$('editor').innerHTML=S.tasks.map((t,i)=>`<fieldset data-i="${i}"><input type="time" data-k="time" value="${esc(t.time)}" aria-label="Time"><input data-k="name" value="${esc(t.name)}" aria-label="Name"><input data-k="note" value="${esc(t.note)}" aria-label="Note" style="flex:1 1 100%">${D.map((d,n)=>`<label><input type="checkbox" data-day="${n}" ${t.days.includes(n)?'checked':''}>${d}</label>`).join('')}<button data-del>Delete task</button></fieldset>`).join('')+'<button data-add>Add task</button>';
+}
+const go=d=>{cur=d;render()};
+const parse=s=>new Date(s+'T00:00');
+$('prev').onclick=()=>go(add(cur,-1));$('next').onclick=()=>go(add(cur,1));$('today').onclick=()=>go(add(new Date(),0));
+$('date').onchange=e=>e.target.value&&go(parse(e.target.value));
+$('month').onclick=e=>e.target.dataset.d&&go(parse(e.target.dataset.d));
+$('theme').onchange=e=>{S.theme=e.target.value;save();render()};
+$('list').onchange=e=>{const k=iso(cur);(S.done[k]??={})[e.target.dataset.id]=e.target.checked;save();render()};
+$('list').onclick=e=>{const id=e.target.dataset.skip;if(!id)return;S.skip??={};const k=iso(cur),o=S.skip[k]??={};o[id]=!o[id];save();render()};
+const label=()=>$('remind').textContent='Reminders: '+(S.remind===false?'off':'on');
+$('remind').hidden=!window.Android;label();if(window.Android)Android.sync(JSON.stringify(S));
+$('remind').onclick=()=>{S.remind=S.remind===false;save();label()};
+$('edit').onclick=()=>{$('editor').hidden=!$('editor').hidden;$('edit').classList.toggle('on');editor()};
+$('editor').onchange=e=>{const t=S.tasks[e.target.closest('fieldset').dataset.i],{k,day}=e.target.dataset;if(k)t[k]=e.target.value;else{t.days=t.days.filter(n=>n!=day);if(e.target.checked)t.days.push(+day)}save();render()};
+$('editor').onclick=e=>{const b=e.target;if(b.hasAttribute('data-add'))S.tasks.push(T('t'+Date.now(),'12:00','New task','',[0,1,2,3,4,5,6]));else if(b.hasAttribute('data-del')){if(b.textContent!='Click again to delete'){b.textContent='Click again to delete';return}S.tasks.splice(b.closest('fieldset').dataset.i,1)}else return;save();editor();render()};
+$('reset').onclick=e=>{const b=e.target;if(b.textContent=='Reset routine'){b.textContent='Click again to reset';return}b.textContent='Reset routine';S.tasks=defaults();save();editor();render()};
+$('exp').onclick=()=>{if(window.Android){Android.save(JSON.stringify(S));return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='planner-backup.json';a.click()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!valid(o))throw 0;S=o;save();label();editor();render();$('msg').textContent='Backup imported.'}catch(x){$('msg').textContent='That file is not a planner backup. Choose planner-backup.json.'}e.target.value=''};
+render();
+</script></body></html>
