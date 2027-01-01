@@ -2,7 +2,7 @@
 
 A simple checklist for building a daily routine. No account needed.
 
-**[🌐 Open the web app](https://YOURNAME.github.io/daily-planner/)** · **[📱 Download for Android](https://github.com/YOURNAME/daily-planner/releases/latest)**
+**[🌐 Open the web app](https://aditya2025-code.github.io/daily-planner/)** · **[📱 Download for Android](https://github.com/aditya2025-code/daily-planner/releases/latest)**
 
 ## Features
 - ✅ Daily checklist with day, week and month progress
